@@ -40,6 +40,7 @@ Each part of the plan below says which layer it touches.
 
 | Item | Why | Layer | Done when |
 |---|---|---|---|
+| Saved-profile list on the desktop main screen | A CPA tester (2026-12-10) uses the web version's "Saved profiles" drop-down and asked for it on macOS. The desktop main screen is BIR's own page, where the TIN is typed | mods | BIR's main screen in the desktop app lists the saved profiles, and picking one fills the TIN and branch as typing them does |
 | Split the shim into mods | `public/legacy-shim.js` is one 650-line file; contributors can't tell its parts apart or switch one off | mods | Each Internet Explorer feature (file access, VBScript helpers, print) is its own mod, and the 84/84 sweep still passes |
 | The jQuery swap as a mod | It is the one security change that isn't switchable yet | mods | `security/jquery-upgrade` replaces the code in `host/form-patch.ts` and `host.rs` |
 | Open the rebuilt forms from BIR's main screen | The rebuilt forms are 1:1 but only reachable at `/form`; Fill-up still opens BIR's page | rebuild | Fill-up and View open the rebuilt form, with a switch back to BIR's page |
