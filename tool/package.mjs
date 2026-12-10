@@ -47,10 +47,12 @@ const no_updater = signed ? [] : ["--config", no_updater_conf];
 
 // default features: online submission (bir-submit) is built in and ON unless the user turns off Go > Send Returns to
 // BIR. BIR's helpers and their keys are never in the package (stage-package.mjs); the app fetches them from BIR's zip.
-const build = ["tauri", "build", "--target", PLATFORM.target, "--bundles", PLATFORM.bundle, "--config", "src-tauri/tauri.package.conf.json", ...no_updater];
+// the CLI through node, not npx: on the Windows runner (pnpm, hoisted) npx resolved tauri to a path missing node_modules
+const tauri_cli = join("node_modules", "@tauri-apps", "cli", "tauri.js");
+const build = [tauri_cli, "build", "--target", PLATFORM.target, "--bundles", PLATFORM.bundle, "--config", "src-tauri/tauri.package.conf.json", ...no_updater];
 // macOS: bundle_dmg.sh lays the window out through Finder/AppleScript, which fails now and then on a busy machine;
 // the second run reuses the compiled app, so a retry costs seconds
-try { run("npx", build); } catch { console.error("tauri build failed once — retrying"); run("npx", build); }
+try { run("node", build); } catch { console.error("tauri build failed once — retrying"); run("node", build); }
 
 mkdirSync("dist-package", { recursive: true });
 const made = [];
