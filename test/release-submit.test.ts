@@ -10,7 +10,7 @@ describe("online submission in the downloads", () => {
   it("is built in: tool/package.mjs keeps the default features (bir-submit)", () => {
     const build = text("tool/package.mjs")
       .split("\n")
-      .filter((l) => /\["tauri", "build"/.test(l));
+      .filter((l) => /\[(tauri_cli|"tauri"), "build"/.test(l));
     expect(build.length).toBe(1);
     expect(build[0]).not.toContain("--no-default-features");
     expect(text("src-tauri/Cargo.toml")).toMatch(/^default = \["bir-submit"\]/m);
