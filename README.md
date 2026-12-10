@@ -55,7 +55,7 @@ Both save the same files as BIR's Windows app, so a return opens in any of the t
      Open that file in the desktop app or in BIR's eBIRForms on Windows and click Submit there, or print it.
 4. **Your return is filed only when BIR's confirmation email arrives.** Keep that email as your proof.
 
-Sending is in beta. No return sent by this app has been confirmed by BIR yet. How it works: when the app starts with
+Sending is in beta. On 2026-12-02 a tester sent 1702-Q returns from the macOS app and received BIR's confirmation email (TRRC). How it works: when the app starts with
 an internet connection, it downloads BIR's official package from bir.gov.ph once and keeps two files from it. Like
 BIR's app, it first asks BIR's server where to upload, over plain HTTP (BIR's server offers no HTTPS), with your TIN
 (without the branch code). The answer is checked, never run, and the return itself goes over SFTP.

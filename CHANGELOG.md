@@ -5,6 +5,9 @@ the `docs/` folder.
 
 ## Unreleased
 
+- Fixed: on the web version, the email address from your profile was missing from every form, so it did not show in Print Preview either. Each form now shows the profile's email in its email box, as BIR's app does.
+- The warning shown before you turn on sending no longer says that no return has been confirmed: a tester has filed 1702-Q returns from the macOS app and received BIR's confirmation email.
+
 ## v0.2.4 (27 November 2026)
 
 - Fixed: in the desktop app's 1702-Q (2018), Edit after Validate left Schedule 4 (tax credits and payments) greyed out when the ATC had a special rate or was exempt, such as IC030 10% or IC011 0%. This was a bug in BIR's own form. Edit now opens the same boxes for every ATC, as picking the ATC does.

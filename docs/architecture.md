@@ -81,8 +81,8 @@ those two files under `<app data>/data/bir-key/`, checks that each yields its ke
 never run. A test checks that the compiled code carries neither key.
 
 Measured on 2026-11-13: BIR's live dispatcher answered for 1701Q (mode 2), the answer decrypted, and BIR's upload
-server (a .gov.ph host, port 8022) answered with an SSH banner. Nothing was uploaded. No return sent by this app has
-been confirmed by BIR yet.
+server (a .gov.ph host, port 8022) answered with an SSH banner. Nothing was uploaded. On 2026-12-02 a tester sent 1702-Q returns from the macOS app and
+received BIR's confirmation email (TRRC), the first return confirmed by BIR.
 
 ## The web version
 

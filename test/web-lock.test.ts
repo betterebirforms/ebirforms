@@ -10,6 +10,7 @@ import { extname, join } from "node:path";
 import type { AddressInfo } from "node:net";
 import { chromium, type BrowserContext, type Page } from "playwright";
 import { NATIVE_FORM } from "../src/form/registry.ts";
+import { BIR_EMAIL } from "../src/form/email.ts";
 import { profileToSavefile, serializeSavefile } from "../src/lib/savefile.ts";
 import { blankLock, blankValue, boxClass } from "./lock-blank.ts";
 
@@ -184,6 +185,26 @@ describe.skipIf(!existsSync(`${WEB}/index.html`) || !HAS_CHROMIUM)("web version:
     await expect.poll(off).toBe(false);
     await box("frm1702q:rbAmendedRtn_2").check();
     await expect.poll(off).toBe(true);
+    await page.close();
+  }, 60_000);
+
+  // BIR fills its email box from the profile on every open (the profile loader and loadData set globalEmail)
+  const emailForm = form.filter((c) => BIR_EMAIL[c]);
+  it.each(emailForm)("%s: the email box shows the profile's email, as BIR's page does", async (code) => {
+    const page = await open(code);
+    const id = BIR_EMAIL[code]!;
+    expect((await read(page, [id]))[id]?.value, `${code}: ${id}`).toBe("juan@example.com");
+    await page.close();
+  }, 60_000);
+
+  it("1702-Q (2018): Print Preview shows the profile's email", async () => {
+    const page = await open("1702Qv2018C");
+    await page.locator(".bir-layout").evaluate((host) => {
+      const a = Array.from(host.shadowRoot!.querySelectorAll<HTMLElement>("#formMenu a")).find((e) => e.textContent?.trim() === "Print Preview")!;
+      a.click();
+    });
+    await expect.poll(() => page.locator('.bir-layout [id="printMenu"]').isVisible()).toBe(true);
+    expect((await read(page, ["txtEmail"])).txtEmail?.value).toBe("juan@example.com");
     await page.close();
   }, 60_000);
 

@@ -10,7 +10,7 @@ pub const TITLE: &str = "Send Returns to BIR (beta)";
 
 const WARNING: &str = "When this is on, Submit sends your return to BIR's server, the same way BIR's own eBIRForms app does.\n\n\
 Before you turn it on:\n\n\
-- This app is unofficial and not approved by BIR. Sending is new: no return sent by this app has been confirmed by BIR yet.\n\n\
+- This app is unofficial and not approved by BIR. Sending is new: a tester has filed returns with it and received BIR's confirmation email, but few people have used it yet.\n\n\
 - Your return is filed only when BIR's confirmation email arrives (the Tax Return Receipt Confirmation). Keep that email. If it doesn't arrive within a day, file the return another way.\n\n\
 - The first time, the app downloads BIR's official Offline eBIRForms Package (about 18 MB) from bir.gov.ph and keeps two files from it. It never runs them.";
 

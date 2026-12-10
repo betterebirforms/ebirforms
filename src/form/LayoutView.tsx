@@ -22,6 +22,7 @@ import { SAVEFILE_ADAPTER } from "./export.ts";
 import { IS_WEB, readText, writeText } from "@/lib/vfs";
 import { parseSavefile } from "@/lib/savefile.ts";
 import { openHelp } from "./help.ts";
+import { BIR_EMAIL } from "./email.ts";
 import { webExport, webDownload } from "@/lib/web-store.ts";
 import type { Profile } from "@/lib/savefile.ts";
 
@@ -181,10 +182,13 @@ export function LayoutView({ form_code, profile, initial, onClose, onSaved }: { 
   const validateFull = (c: FormState, g: GroupState) => [...validate(c, g), ...(def.validate_only?.(c, g) ?? [])];
   const [host, root] = useLayoutRoot(form_code, NATIVE_FORM[form_code]!.schema.attachment);
 
+  // BIR fills its email box from the profile on every open, a savefile's own value included (loadData)
+  const emailId = BIR_EMAIL[form_code];
+  const emailField = emailId !== undefined && schema.field.some((f) => f.id === emailId && !f.secret);
   const [state, setState] = useState<FormState>(() => {
-    if (initial) return initial.state;
-    const seed: FormState = {};
-    for (const [id, key] of Object.entries(def.prefill)) seed[id] = profile[key];
+    const seed: FormState = initial ? { ...initial.state } : {};
+    if (!initial) for (const [id, key] of Object.entries(def.prefill)) seed[id] = profile[key];
+    if (emailField && profile.email && !initial?.is_final_copy) seed[emailId] = profile.email;
     return seed;
   });
   const [groups, setGroups] = useState<GroupState>(() => initial?.groups ?? Object.fromEntries((schema.group ?? []).map((g) => [g.name, [] as GroupRow[]])));
@@ -1152,6 +1156,11 @@ export function LayoutView({ form_code, profile, initial, onClose, onSaved }: { 
         el.readOnly = ro;
         el.disabled = fromProfile || shut || birLocked;
       }
+    }
+    // the email box BIR fills from the profile (greyed in BIR's page): shown even where the schema leaves it out
+    if (emailId !== undefined && profile.email && (!emailField || initial?.is_final_copy)) {
+      const el = byId(root, emailId);
+      if (el && el.value !== profile.email) el.value = profile.email;
     }
     // schedule rows BIR shows on the page: the row's value, computed columns locked
     const rowsOf = new Map((schema.group ?? []).map((g) => [g.name, { rows: groups[g.name] ?? [], computed: computeGroupRows(g, groups[g.name] ?? [], computed) }]));
