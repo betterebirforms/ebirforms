@@ -21,7 +21,7 @@ The folder is the mod's kind.
 | `security/` | Closes a security hole | `security/tct-file-name`: a land title number could change where a file is saved |
 | `speed/` | Makes a page faster | `speed/reference-parse`: 1601F opens in about 1.2 s instead of 1.4 s |
 | `remove/` | Takes out something unused | `remove/dead-script`: two libraries no form ever calls |
-| `improve/` | Adds something BIR's app never had | (none yet) |
+| `improve/` | Adds something BIR's app never had | `improve/saved-profile`: pick a saved taxpayer from a list on the main screen |
 
 ## A mod file
 

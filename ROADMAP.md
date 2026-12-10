@@ -40,7 +40,6 @@ Each part of the plan below says which layer it touches.
 
 | Item | Why | Layer | Done when |
 |---|---|---|---|
-| Saved-profile list on the desktop main screen | A CPA tester (2026-12-10) uses the web version's "Saved profiles" drop-down and asked for it on macOS. The desktop main screen is BIR's own page, where the TIN is typed | mods | BIR's main screen in the desktop app lists the saved profiles, and picking one fills the TIN and branch as typing them does |
 | Split the shim into mods | `public/legacy-shim.js` is one 650-line file; contributors can't tell its parts apart or switch one off | mods | Each Internet Explorer feature (file access, VBScript helpers, print) is its own mod, and the 84/84 sweep still passes |
 | The jQuery swap as a mod | It is the one security change that isn't switchable yet | mods | `security/jquery-upgrade` replaces the code in `host/form-patch.ts` and `host.rs` |
 | Open the rebuilt forms from BIR's main screen | The rebuilt forms are 1:1 but only reachable at `/form`; Fill-up still opens BIR's page | rebuild | Fill-up and View open the rebuilt form, with a switch back to BIR's page |
@@ -56,12 +55,12 @@ Each part of the plan below says which layer it touches.
 ## Next: improvements, kept switchable
 
 The desktop app stays 1:1 with BIR by default. Improvements come as mods (for BIR's pages) or as options on the
-rebuilt forms, each one off or on by choice, so the 1:1 version is always one switch away.
+rebuilt forms, each one off or on by choice, so the 1:1 version is always one switch away. The first, a saved-profile
+list on the main screen (`improve/saved-profile`), ships on: it adds a list and changes nothing BIR saves.
 
 | Item | Why | Layer | Done when |
 |---|---|---|---|
 | Options for the rebuilt forms | The rebuild has no way to ship a change that isn't 1:1 | rebuild | A rebuilt form can carry an option (like a mod) that is off by default, and the parity test runs with every option off |
-| First `improve/` mods | Show how an improvement is added on top of BIR's page | mods | One shipped `improve/` mod, off by default, with a test |
 
 ## Later: mobile and web (a rebuild)
 

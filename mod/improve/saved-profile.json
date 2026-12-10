@@ -1,0 +1,7 @@
+{
+  "title": "Pick a saved taxpayer from a list on the main screen",
+  "about": "BIR's main screen only finds a profile when you type its whole TIN. This adds a Saved profiles list above the TIN boxes, read from the same profile folder BIR uses. Picking one puts its TIN and branch code in the boxes and loads it exactly as typing them does.",
+  "on": true,
+  "file": "main",
+  "rule": [{ "inject": "saved-profile.js" }]
+}
