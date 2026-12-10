@@ -5,6 +5,8 @@ the `docs/` folder.
 
 ## Unreleased
 
+## v0.2.5 (10 December 2026)
+
 - New in the desktop app: BIR's main screen has a Saved profiles list above the TIN boxes. Pick a taxpayer instead of typing the TIN, and the profile loads as if you had typed it. The web version already had this list. To hide it, switch it off in Go > Mods.
 - Fixed: on the web version, the email address from your profile was missing from every form, so it did not show in Print Preview either. Each form now shows the profile's email in its email box, as BIR's app does.
 - The warning shown before you turn on sending no longer says that no return has been confirmed: a tester has filed 1702-Q returns from the macOS app and received BIR's confirmation email.
