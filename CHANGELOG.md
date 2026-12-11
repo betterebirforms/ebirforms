@@ -5,6 +5,8 @@ the `docs/` folder.
 
 ## Unreleased
 
+- You can now support the project with GCash or Maya: scan the QR code under Support > Donate in the app, on the web version's home screen, or in the README. Any bank app that reads InstaPay QR codes works too. Ko-fi is still there for PayPal and cards.
+
 ## v0.2.5 (10 December 2026)
 
 - New in the desktop app: BIR's main screen has a Saved profiles list above the TIN boxes. Pick a taxpayer instead of typing the TIN, and the profile loads as if you had typed it. The web version already had this list. To hide it, switch it off in Go > Mods.

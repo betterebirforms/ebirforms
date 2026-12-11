@@ -9,7 +9,7 @@ import { ModScreen } from "./ModScreen.tsx";
 import { NATIVE_FORM } from "@/form/registry.ts";
 import { parseSavefile, profileFromSavefile, type Profile } from "@/lib/savefile.ts";
 import { reopenSavefile, type FormState, type GroupState } from "@/form/schema.ts";
-import { DONATE_URL } from "@/lib/donate.ts";
+import { DONATE_URL, WALLET } from "@/lib/donate.ts";
 
 /** Where the app is served from: "/" on the desktop, "/ebirforms/" on GitHub Pages (vite `base`). */
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -44,12 +44,44 @@ export function App() {
   return <LegacyScreen />;
 }
 
-/** The web version's home only (never over a form page): a small corner link to the project's Ko-fi page. */
+/**
+ * The web version's home only (never over a form page): a small corner button that opens the support panel,
+ * GCash and Maya first (scan a QR), then Ko-fi (PayPal and cards).
+ */
 function DonateLink() {
+  const [is_open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!is_open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [is_open]);
   return (
-    <a className="donate" href={DONATE_URL} target="_blank" rel="noopener noreferrer" title="Ko-fi takes PayPal and cards">
-      Support this project
-    </a>
+    <>
+      <button type="button" className="donate" onClick={() => setOpen(true)}>
+        Support this project
+      </button>
+      {is_open && (
+        <div className="support-backdrop" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+          <div className="support-panel" role="dialog" aria-modal="true" aria-labelledby="support-title">
+            <button type="button" className="support-close" aria-label="Close" onClick={() => setOpen(false)}>
+              ×
+            </button>
+            <h2 id="support-title">Support this project</h2>
+            <p>eBIRForms is free. If it saved you a trip to a Windows PC, you can buy us a coffee.</p>
+            <div className="support-wallet">
+              {WALLET.map((w) => (
+                <img key={w.wallet_code} src={`${BASE}/${w.card}`} alt={`${w.label} QR code`} width={280} height={340} />
+              ))}
+            </div>
+            <p className="support-hint">Scan with GCash, Maya or any bank app that reads InstaPay QR codes.</p>
+            <a className="support-kofi" href={DONATE_URL} target="_blank" rel="noopener noreferrer">
+              Or use Ko-fi (PayPal or card)
+            </a>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

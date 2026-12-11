@@ -99,9 +99,13 @@ Pagkatapos, tumitingin ang app ng update tuwing binubuksan; **Updates > Check fo
 Libre at open source ang eBIRForms. Kung nakatipid ka ng biyahe papunta sa isang Windows PC, maaari mo kaming ilibre ng kape.
 
 <p align="center">
+  <img src="public-web/support/gcash.svg" width="220" alt="QR code ng GCash">&nbsp;&nbsp;<img src="public-web/support/maya.svg" width="220" alt="QR code ng Maya">
+  <br>
+  <sub>I-scan gamit ang GCash, Maya o anumang bank app na bumabasa ng InstaPay QR.</sub>
+  <br><br>
   <a href="https://ko-fi.com/betterebirforms"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" height="44" alt="Ilibre kami ng kape sa Ko-fi"></a>
   <br>
-  <sub>Tumatanggap ang Ko-fi ng PayPal at card. Nasa <b>Support > Donate</b> din ang link sa app, at sa home screen ng web version.</sub>
+  <sub>O gamitin ang Ko-fi, na tumatanggap ng PayPal at card. Nasa <b>Support > Donate</b> din ang tatlo sa app, at sa home screen ng web version.</sub>
 </p>
 
 ## Mga link

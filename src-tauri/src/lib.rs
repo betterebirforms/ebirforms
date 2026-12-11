@@ -126,8 +126,9 @@ fn caption_selftest(handle: tauri::AppHandle) {
 
 /// The Go menu: point the content webview at BIR's main screen or the native forms.
 /// Opens a folder in Finder / File Explorer / the Linux file manager (made first if it isn't there yet).
-/// The project's Ko-fi page (takes PayPal and cards). Same URL as `src/lib/donate.ts`; `test/donate.test.ts` checks.
-const DONATE_URL: &str = "https://ko-fi.com/betterebirforms";
+/// The README's support section: GCash and Maya QR codes, then Ko-fi (PayPal and cards). Same URL as
+/// `DONATE_PAGE_URL` in `src/lib/donate.ts`; `test/donate.test.ts` checks.
+const DONATE_PAGE_URL: &str = "https://github.com/betterebirforms/ebirforms#support-this-project";
 
 fn show_folder(dir: &std::path::Path) {
     let _ = std::fs::create_dir_all(dir);
@@ -445,7 +446,7 @@ pub fn run() {
                     .checked(update::auto_check_enabled(&data))
                     .build(app)?;
                 let help = SubmenuBuilder::new(app, "Updates").item(&check).item(&auto).build()?;
-                let donate = MenuItemBuilder::with_id("donate", "Donate (Ko-fi or PayPal)…").build(app)?;
+                let donate = MenuItemBuilder::with_id("donate", "Donate (GCash, Maya or Ko-fi)…").build(app)?;
                 let support = SubmenuBuilder::new(app, "Support").item(&donate).build()?;
                 let menu = Menu::default(app.handle())?;
                 menu.append(&go)?;
@@ -457,7 +458,7 @@ pub fn run() {
                     // the menu toggles the tick itself; save what it now shows
                     "auto_update" => update::set_auto_check(&data, auto.is_checked().unwrap_or(true)),
                     "show_saved" => show_folder(&data.join("savefile")),
-                    "donate" => open_external(DONATE_URL.as_ref()),
+                    "donate" => open_external(DONATE_PAGE_URL.as_ref()),
                     #[cfg(feature = "bir-submit")]
                     "submit_on" => submit_menu::toggle(app.clone(), data.clone(), send.clone()),
                     id => go_to(app, id),

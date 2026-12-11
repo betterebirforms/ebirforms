@@ -96,9 +96,13 @@ After that, the app checks for updates when it opens; **Updates > Check for Upda
 eBIRForms is free and open source. If it saved you a trip to a Windows PC, you can buy us a coffee.
 
 <p align="center">
+  <img src="public-web/support/gcash.svg" width="220" alt="GCash QR code">&nbsp;&nbsp;<img src="public-web/support/maya.svg" width="220" alt="Maya QR code">
+  <br>
+  <sub>Scan with GCash, Maya or any bank app that reads InstaPay QR codes.</sub>
+  <br><br>
   <a href="https://ko-fi.com/betterebirforms"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" height="44" alt="Buy us a coffee on Ko-fi"></a>
   <br>
-  <sub>Ko-fi takes PayPal and cards. The same link is under <b>Support > Donate</b> in the app and on the web version's home screen.</sub>
+  <sub>Or use Ko-fi, which takes PayPal and cards. All three are under <b>Support > Donate</b> in the app and on the web version's home screen.</sub>
 </p>
 
 ## Links
